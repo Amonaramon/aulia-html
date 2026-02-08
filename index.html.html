@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Ekstrakurikuler - SMAN 1 Tarakan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7ff;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #800000 0%, #a52a2a 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 5px solid #d4af37;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-right: 15px;
+            color: #d4af37;
+        }
+
+        .header-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .header-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .app-description {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            max-width: 1000px;
+            border-left: 5px solid #2a5298;
+        }
+
+        .app-description h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .app-description h2 i {
+            margin-right: 10px;
+            color: #ffcc00;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .registration-form, .extracurricular-list {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            color: #800000;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d4af37;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #800000;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-option input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right,  #a52a2a);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, #a52a2a, #c04040);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .extracurricular-item {
+            border: 1px solid #800000;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .extracurricular-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #2a5298;
+        }
+
+        .extracurricular-item.selected {
+            border-color: #ffcc00;
+            background-color: #fffef0;
+        }
+
+        .extracurricular-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .extracurricular-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        .extracurricular-category {
+            background-color: #fff0fo;
+            color: #800000;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .extracurricular-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .extracurricular-footer {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .registration-list {
+            width: 100%;
+            margin-top: 30px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e1e8f0;
+        }
+
+        th {
+            background-color: #f8fafd;
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .delete-btn {
+            background-color: #ff5252;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .delete-btn:hover {
+            background-color: #ff0000;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.5s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .success {
+            background-color: #4caf50;
+        }
+
+        .error {
+            background-color: #ff5252;
+        }
+
+        .info {
+            background-color: #2196f3;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #e1e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .header-text h1 {
+                font-size: 2rem;
+            }
+            
+            .extracurricular-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src= "logo.jpg" alt "logo" >
+                <div class="header-text">
+                    <h1>SMAN 1 TARAKAN</h1>
+                    <p>Selamat datang di aplikasi pendaftaran ekstakurikuler </p>
+<P> SMAN 1 TARAKAN</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="app-description">
+            <h2><i class="fas fa-info-circle"></i> Tentang Aplikasi</h2>
+            <p>Aplikasi ini dibuat untuk memudahkan siswa-siswi SMAN 1 Tarakan dalam mendaftar ekstrakurikuler. Silakan pilih ekstrakurikuler yang diminati, isi formulir pendaftaran, dan lihat daftar pendaftar yang sudah terdaftar.</p>
+        </div>
+
+        <div class="main-content">
+            <section class="registration-form">
+                <h2 class="section-title"><i class="fas fa-edit"></i> Formulir Pendaftaran</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> Nama Lengkap</label>
+                        <input type="text" id="fullName" placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentId"><i class="fas fa-id-card"></i> NIS (Nomor Induk Siswa)</label>
+                        <input type="text" id="studentId" placeholder="Masukkan NIS" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="class"><i class="fas fa-graduation-cap"></i> Kelas</label>
+                        <select id="class" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="X-A">Kelas X-A</option>
+                            <option value="X-B">Kelas X-B</option>
+			    <option value="X-C">Kelas X-C</option>
+                            <option value="X-D">Kelas X-D</option>
+			    <option value="X-E">Kelas X-E</option>
+                            <option value="X-F">Kelas X-F</option>
+			    <option value="X-G">Kelas X-G</option>
+                            <option value="X-H">Kelas X-H</option>
+			    <option value="X-I">Kelas X-I</option>
+                            <option value="X-J">Kelas X-J</option>
+			    <option value="X-K">Kelas X-K</option>
+                            <option value="X-L">Kelas X-L</option>
+                            <option value="XI-A">Kelas XI-A</option>
+                            <option value="XI-B">Kelas XI-B</option>
+			    <option value="XI-C">Kelas XI-C</option>
+                            <option value="XI-D">Kelas XI-D</option>
+			    <option value="XI-E">Kelas XI-E</option>
+                            <option value="XI-F">Kelas XI-F</option>
+			    <option value="XI-G">Kelas XI-G</option>
+                            <option value="XI-H">Kelas XI-H</option>
+			    <option value="XI-I">Kelas XI-I</option>
+                            <option value="XI-J">Kelas XI-J</option>
+			    <option value="XI-K">Kelas XI-K</option>
+                            <option value="XI-L">Kelas XI-L</option>
+			    <option value="XII-A">Kelas XII-A</option>
+                            <option value="XII-B">Kelas XII-B</option>
+			    <option value="XII-C">Kelas XII-C</option>
+                            <option value="XII-D">Kelas XII-D</option>
+			    <option value="XII-E">Kelas XII-E</option>
+                            <option value="XII-F">Kelas XII-F</option>
+			    <option value="XII-G">Kelas XII-G</option>
+                            <option value="XII-H">Kelas XII-H</option>
+			    <option value="XII-I">Kelas XII-I</option>
+                            <option value="XII-J">Kelas XII-J</option>
+			    <option value="XII-K">Kelas XII-K</option>
+                           
+                                                 </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" placeholder="nama@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-venus-mars"></i> Jenis Kelamin</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="male" name="gender" value="Laki-laki" required>
+                                <label for="male">Laki-laki</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="female" name="gender" value="Perempuan">
+                                <label for="female">Perempuan</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extracurricular"><i class="fas fa-futbol"></i> Ekstrakurikuler yang Dipilih</label>
+                        <select id="extracurricular" required>
+                            <option value="">Pilih Ekstrakurikuler</option>
+                            <option value="Paskibra">Paskibra</option>
+                            <option value="PMR">Palang Merah Remaja (PMR)</option>
+                            <option value="Pramuka">Pramuka</option>
+                            <option value="Basket">Basket</option>
+                            <option value="Futsal">Futsal</option>
+                            <option value="Voli">Voli</option>
+                            <option value="Tari">Tari Tradisional</option>
+                            <option value="Padus"> Paduan Suara</option>
+                            <option value="Teater">Teater</option>
+                            <option value="PIK-R">PIK-R</option>
+                            <option value="KIR">Karya Ilmiah Remaja (KIR)</option>
+                            <option value="Bahasa Inggris">English Club</option>
+                            <option value="Matematika">Math Club</option>
+			    <option value="Green Team">Green Team</option>
+                            <option value="Romansa">Radio Of Smansata</option>
+                            <option value="4 Pilar">4 Pilar</option>
+                            <option value="KKR">KKR</option>
+                            <option value="Dabat">Debat</option>
+                            <option value="Kimia">Chemistry Club</option>
+                            <option value="Biologi">Biology Club</option>
+                            <option value="Astronomy">Astronomy Club</option>
+                            <option value="Geografi">Geografi Club</option>
+                           <option value="TIKUS">Titik Fokus</option>
+			    </select>
+                                                </div>
+
+                    <div class="form-group">
+                        <label for="reason"><i class="fas fa-comment"></i> Alasan Bergabung</label>
+                        <textarea id="reason" rows="4" placeholder="Tuliskan alasan Anda ingin bergabung dengan ekstrakurikuler ini..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        <i class="fas fa-paper-plane"></i> Daftar Sekarang
+                    </button>
+                </form>
+            </section>
+
+            <section class="extracurricular-list">
+                <h2 class="section-title"><i class="fas fa-list"></i> Daftar Ekstrakurikuler</h2>
+                <p>Klik pada ekstrakurikuler untuk memilih</p>
+                
+                <div id="extracurricularItems">
+                    <!-- Items will be generated by JavaScript -->
+                </div>
+            </section>
+        </div>
+
+        <section class="registration-list">
+            <h2 class="section-title"><i class="fas fa-users"></i> Daftar Pendaftar</h2>
+            <div id="registrationsTable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Ekstrakurikuler</th>
+                            <th>Tanggal Daftar</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationsBody">
+                        <!-- Data will be added by JavaScript -->
+                    </tbody>
+                </table>
+                <div id="emptyMessage" class="empty-message">
+                    <i class="fas fa-users-slash fa-2x"></i>
+                    <p>Belum ada pendaftaran. Silakan isi formulir di atas.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Aplikasi Pendaftaran Ekstrakurikuler SMAN 1 Tarakan</p>
+            <p>Dibuat dengan <i class="fas fa-heart" style="color: #ff5252;"></i> untuk pendidikan</p>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Data ekstrakurikuler
+        const extracurriculars = [
+            {
+                id: 1,
+                name: "Paskibra",
+                category: "Wawasan Kebangsaan",
+                description: "Membangun karakter disiplin, patriotisme, dan kebersamaan melalui latihan baris-berbaris.",
+                schedule: "Jumat= 13:30 - 17:30 & Sabtu= 07.30-12.00",
+                quota: 30
+            },
+            {
+                id: 2,
+                name: "PMR",
+                category: "Kemanusiaan",
+                description: "Belajar pertolongan pertama, kesehatan remaja, dan kegiatan kemanusiaan.",
+                schedule: "Jumat 14:00 - 16:00",
+                quota: 20
+            },
+            {
+                id: 3,
+                name: "Pramuka",
+                category: "Kepanduan",
+                description: "Mengembangkan karakter, keterampilan hidup, dan kecintaan alam.",
+                schedule: "Jumat, 14:15 - 17:30",
+                quota: 40
+            },
+            {
+                id: 4,
+                name: "Basket",
+                category: "Olahraga",
+                description: "Meningkatkan keterampilan bermain basket dan kerjasama tim.",
+                schedule: "Senin, Rabu dan Jumat, 16:00 - 18:00",
+                quota: 20
+            },
+            {
+                id: 5,
+                name: "Futsal",
+                category: "Olahraga",
+                description: "Meningkatkan keterampilan bermain basket dan kerjasama tim.",
+                schedule: "Senin, Rabu & Jumat, 16:00 - 17:00",
+                quota: 25
+            },
+            {
+                id: 6,
+                name: "Voli",
+                category: "Olahraga",
+                description: "Meningkatkan keterampilan bermain basket dan kerjasama tim",
+                schedule: "Rabu & Sabtu, 15:00 - 17:30",
+                quota: 20
+            },
+	    {
+ 		id: 7,
+                name: "Tari Tradisional",
+                category: "Kesenian",
+                description: "Belajar kesenian dan melestarikan tari tradisional.",
+                schedule: "Jumat, 14:00 - 16:00",
+                quota: 30
+            },
+	    {
+ 		id: 8,
+                name: "Paduan Suara",
+                category: "Kesenian",
+                description: "Melatih vokal dan suara.",
+                schedule: "Jumat, 13:30 - 15:30",
+                quota: 20
+
+	    },
+	    {
+ 		id: 9,
+                name: "Teater",
+                category: "Kesenian",
+                description: "Bermain Drama dan kerja sama tim.",
+                schedule: "Kamis-jumat, 16:00 - 17:30",
+                quota: 10
+		
+	    },
+	    {
+ 		id: 10,
+                name: "PIK-R",
+                category: "Kepemimpinan",
+                description: "Melatih kekompakkan dan kerja sama tim.",
+                schedule: "Jumat, 14.00 - 16:00",
+                quota: 30
+
+	    },
+	    {
+ 		id: 11,
+                name: "KIR",
+                category: "Ilmiah",
+                description: "Membuat karya tulis dengan bahasa ilmiah.",
+                schedule: "jumat, 16:00 - 17:30",
+                quota: 10
+		
+
+	    },
+	    {
+ 		id: 12,
+                name: "English Club",
+                category: "Speaking",
+                description: "Belajar bahasa inggris lebih dalam, speaking,listening.",
+                schedule: "jumat, 16:00 - 17:30",
+                quota: 10
+		
+	  
+ 	    },
+	    {
+ 		id: 13,
+                name: "Math Club",
+                category: "knowladge",
+                description: "Mempelajari lebih dalam matematika",
+                schedule: "jumat, 14:00 - 15:30",
+                quota: 10
+		
+
+	    },
+	    {
+ 		id: 14,
+                name: "GreenTeam",
+                category: "Nature",
+                description: "Belajar mengenai alam.",
+                schedule: "jumat, 14:00 - 17:30",
+                quota: 15
+		
+
+	      },
+              {
+                id: 15,
+                name: "Romansa",
+                category: "Radio",
+                description: "Menyiarkan hal hal mengenai prestasi siswa atau bincang hangat dengan narsum",
+                schedule: "Jumat 14:00 - 16:00",
+                quota: 5
+            },
+            {
+                id: 16,
+                name: "4 pilar",
+                category: "kepemimpinan",
+                description: "Mengembangkan karakter, keterampilan berbicara.",
+                schedule: "Jumat, 14:15 - 17:30",
+                quota: 15
+            },
+            {
+                id: 17,
+                name: "KKR",
+                category: "Humanity",
+                description: "Meningkatkan keterampilan kesehatan remaja.",
+                schedule: "Jumat, 15:00 - 16:00",
+                quota: 10
+            },
+            {
+                id: 18,
+                name: "Debat",
+                category: "Komunikasi",
+                description: "Meningkatkan keterampilan berbicara.",
+                schedule: "Senin, Rabu & Jumat, 16:00 - 17:00",
+                quota: 9
+            },
+            {
+                id: 19,
+                name: "Chemistry Club",
+                category: "kimia",
+                description: "Meningkatkan keterampilan memahami ikatan antar molekul",
+                schedule: "Jumat, 15:00 - 17:30",
+                quota: 10
+            },
+	    {
+ 		id: 20,
+                name: "Biology Club",
+                category: "humanity",
+                description: "Belajar mengenai organ dalam tubuh dan lainnya.",
+                schedule: "Jumat, 14:00 - 16:00",
+                quota: 10
+            },
+	    {
+ 		id: 21,
+                name: "Astronomy Club",
+                category: "Benda Langit",
+                description: "Melatih siswa memahami benda benda langit.",
+                schedule: "Jumat, 13:30 - 15:30",
+                quota: 10
+
+	    },
+	    {
+ 		id: 22,
+                name: "Geografi Club",
+                category: "Kebumian",
+                description: "Melatih siswa untuk memahami letak geografi.",
+                schedule: "jumat, 14:00 - 15:30",
+                quota: 10
+		
+	    },
+	    {
+ 		id: 23,
+                name: "Titik Fokus",
+                category: "Documentasi",
+                description: "Melatih penggunaan kamera.",
+                schedule: "Jumat, 14.00 - 16:00",
+                quota: 15
+
+	    }
+        ];
+
+        // Data pendaftaran (akan disimpan di localStorage)
+        let registrations = JSON.parse(localStorage.getItem('ekstrakurikulerRegistrations')) || [];
+
+        // Elemen DOM
+        const registrationForm = document.getElementById('registrationForm');
+        const extracurricularItems = document.getElementById('extracurricularItems');
+        const registrationsBody = document.getElementById('registrationsBody');
+        const emptyMessage = document.getElementById('emptyMessage');
+        const extracurricularSelect = document.getElementById('extracurricular');
+        const notification = document.getElementById('notification');
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fungsi untuk membuat item ekstrakurikuler
+        function createExtracurricularItem(item) {
+            const div = document.createElement('div');
+            div.className = 'extracurricular-item';
+            div.dataset.id = item.id;
+            div.dataset.name = item.name;
+            
+            div.innerHTML = `
+                <div class="extracurricular-header">
+                    <h3 class="extracurricular-title">${item.name}</h3>
+                    <span class="extracurricular-category">${item.category}</span>
+                </div>
+                <p class="extracurricular-description">${item.description}</p>
+                <div class="extracurricular-footer">
+                    <span><i class="far fa-calendar"></i> ${item.schedule}</span>
+                    <span><i class="fas fa-users"></i> Kuota: ${item.quota} siswa</span>
+                </div>
+            `;
+            
+            // Tambahkan event listener untuk memilih ekstrakurikuler
+            div.addEventListener('click', () => {
+                // Hapus seleksi dari semua item
+                document.querySelectorAll('.extracurricular-item').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                
+                // Tambahkan seleksi ke item yang diklik
+                div.classList.add('selected');
+                
+                // Set nilai dropdown
+                extracurricularSelect.value = item.name;
+                
+                showNotification(`Anda memilih ${item.name}`, 'info');
+            });
+            
+            return div;
+        }
+
+        // Fungsi untuk menambahkan pendaftaran ke tabel
+        function addRegistrationToTable(registration, index) {
+            const row = document.createElement('tr');
+            
+            // Format tanggal
+            const date = new Date(registration.date);
+            const formattedDate = `${date.getDate()}/${date.getMonth()+1}/${date.getFullYear()}`;
+            
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${registration.name}</td>
+                <td>${registration.class}</td>
+                <td>${registration.extracurricular}</td>
+                <td>${formattedDate}</td>
+                <td>
+                    <button class="delete-btn" data-id="${registration.id}">
+                        <i class="fas fa-trash"></i> Hapus
+                    </button>
+                </td>
+            `;
+            
+            // Tambahkan event listener untuk tombol hapus
+            const deleteBtn = row.querySelector('.delete-btn');
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                deleteRegistration(registration.id);
+            });
+            
+            registrationsBody.appendChild(row);
+        }
+
+        // Fungsi untuk menghapus pendaftaran
+        function deleteRegistration(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus pendaftaran ini?')) {
+                registrations = registrations.filter(reg => reg.id !== id);
+                saveRegistrations();
+                updateRegistrationsTable();
+                showNotification('Pendaftaran berhasil dihapus', 'error');
+            }
+        }
+
+        // Fungsi untuk memperbarui tabel pendaftaran
+        function updateRegistrationsTable() {
+            // Kosongkan tabel
+            registrationsBody.innerHTML = '';
+            
+            // Periksa apakah ada data
+            if (registrations.length === 0) {
+                emptyMessage.style.display = 'block';
+                return;
+            }
+            
+            // Sembunyikan pesan kosong
+            emptyMessage.style.display = 'none';
+            
+            // Tambahkan setiap pendaftaran ke tabel
+            registrations.forEach((registration, index) => {
+                addRegistrationToTable(registration, index);
+            });
+        }
+
+        // Fungsi untuk menyimpan pendaftaran ke localStorage
+        function saveRegistrations() {
+            localStorage.setItem('ekstrakurikulerRegistrations', JSON.stringify(registrations));
+        }
+
+        // Fungsi untuk menghasilkan ID unik
+        function generateId() {
+            return '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Inisialisasi aplikasi
+        function initApp() {
+            // Tambahkan item ekstrakurikuler ke daftar
+            extracurriculars.forEach(item => {
+                extracurricularItems.appendChild(createExtracurricularItem(item));
+                
+                // Pastikan opsi ekstrakurikuler ada di dropdown
+                let optionExists = false;
+                for (let i = 0; i < extracurricularSelect.options.length; i++) {
+                    if (extracurricularSelect.options[i].value === item.name) {
+                        optionExists = true;
+                        break;
+                    }
+                }
+                
+                if (!optionExists) {
+                    const option = document.createElement('option');
+                    option.value = item.name;
+                    option.textContent = item.name;
+                    extracurricularSelect.appendChild(option);
+                }
+            });
+            
+            // Perbarui tabel pendaftaran
+            updateRegistrationsTable();
+            
+            // Event listener untuk form pendaftaran
+            registrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Ambil nilai form
+                const name = document.getElementById('fullName').value;
+                const studentId = document.getElementById('studentId').value;
+                const studentClass = document.getElementById('class').value;
+                const email = document.getElementById('email').value;
+                const gender = document.querySelector('input[name="gender"]:checked')?.value;
+                const extracurricular = document.getElementById('extracurricular').value;
+                const reason = document.getElementById('reason').value;
+                
+                // Validasi
+                if (!name || !studentId || !studentClass || !email || !gender || !extracurricular || !reason) {
+                    showNotification('Harap isi semua field yang wajib diisi!', 'error');
+                    return;
+                }
+                
+                // Buat objek pendaftaran
+                const registration = {
+                    id: generateId(),
+                    name,
+                    studentId,
+                    class: studentClass,
+                    email,
+                    gender,
+                    extracurricular,
+                    reason,
+                    date: new Date().toISOString()
+                };
+                
+                // Tambahkan ke array pendaftaran
+                registrations.push(registration);
+                
+                // Simpan ke localStorage
+                saveRegistrations();
+                
+                // Perbarui tabel
+                updateRegistrationsTable();
+                
+                // Reset form
+                registrationForm.reset();
+                
+                // Tampilkan notifikasi
+                showNotification(`Pendaftaran ${extracurricular} berhasil untuk ${name}!`, 'success');
+                
+                // Gulir ke tabel pendaftaran
+                document.querySelector('.registration-list').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Event listener untuk dropdown ekstrakurikuler
+            extracurricularSelect.addEventListener('change', (e) => {
+                const selectedValue = e.target.value;
+                
+                // Hapus seleksi dari semua item
+                document.querySelectorAll('.extracurricular-item').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                
+                // Jika ada nilai yang dipilih, tandai item yang sesuai
+                if (selectedValue) {
+                    const item = document.querySelector(`.extracurricular-item[data-name="${selectedValue}"]`);
+                    if (item) {
+                        item.classList.add('selected');
+                        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        }
+
+        // Jalankan aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
